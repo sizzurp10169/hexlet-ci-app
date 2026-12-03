@@ -1,13 +1,25 @@
 name: CI
-on: push
+
+on: 
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
 jobs:
   check:
+    name: Testing
     runs-on: ubuntu-26.04
+
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
         with:
           install: true
+
       - name: Setup
         run: mise run setup
       - name: Lint
